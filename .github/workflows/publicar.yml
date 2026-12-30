@@ -1,0 +1,33 @@
+name: Publicar la web
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * *' # cada día, para traer pelis y libros nuevos
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: pages
+        uses: actions/configure-pages@v6
+      - uses: withastro/action@v6
+        with:
+          build-cmd: npm run build -- --site "${{ steps.pages.outputs.origin }}" --base "${{ steps.pages.outputs.base_path }}"
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.web.outputs.page_url }}
+    steps:
+      - id: web
+        uses: actions/deploy-pages@v5

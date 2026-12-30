@@ -1,0 +1,12 @@
+---
+// Para cambiar el set de inicio, edita "set" en src/data/sitio.json
+import sitio from '../data/sitio.json';
+const url = `https://w.soundcloud.com/player/?url=${encodeURIComponent(sitio.set.enlace)}&color=%23000000&show_comments=false&visual=false`;
+---
+<section class="sonido" aria-label="SoundCloud">
+  <iframe title={sitio.set.titulo} src={url} allow="autoplay; encrypted-media"></iframe>
+</section>
+<style>
+  .sonido{grid-area:sonido;padding:22px 16px 0 14px}
+  iframe{display:block;width:100%;height:168px;border:1px solid var(--tinta)}
+</style>

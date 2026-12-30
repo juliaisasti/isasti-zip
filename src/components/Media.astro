@@ -1,0 +1,42 @@
+---
+import media from '../data/media.json';
+type M = { fuente: string; fecha?: string; estado?: string; titulo: string; detalle: string; nota: number; enlace: string; portada: string };
+const de = (f: string, n: number) => (media as M[]).filter(m => m.fuente === f).slice(0, n);
+// Un libro (el que está leyendo o, si no hay, el último leído) y las dos últimas pelis
+const lista = [...de('goodreads', 1), ...de('letterboxd', 2)];
+const [playlist] = de('spotify', 1);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const mes = (f: string) => new Date(f + 'T12:00').toLocaleDateString('es', { month: 'short', year: '2-digit' });
+const estrellas = (n: number) => '★'.repeat(Math.floor(n)) + (n % 1 ? '½' : '');
+---
+<section class="media">
+  <h2>media</h2>
+  <!-- La playlist se elige en "playlist", dentro de src/data/sitio.json -->
+  <a class="ficha playlist" href={playlist?.enlace}>
+    <div class="portada">{playlist?.portada && <img src={base + playlist.portada} alt="" />}</div>
+    <div><h3>{playlist?.titulo ?? 'mi playlist'}</h3><p class="fina">spotify, playlist</p></div>
+  </a>
+  {lista.map(m => (
+    <a class="ficha" href={m.enlace}>
+      <div class="portada">{m.portada ? <img src={base + m.portada} alt="" loading="lazy" /> : <span>portada<br />peli o libro</span>}</div>
+      <div>
+        <h3>{m.titulo}</h3>
+        <p class="fina">{m.fuente}, {m.estado ?? mes(m.fecha!)}</p>
+        <p>{m.detalle}{m.nota > 0 && <> · <span class="nota" aria-label={`${m.nota} de 5`}>{estrellas(m.nota)}</span></>}</p>
+      </div>
+    </a>
+  ))}
+</section>
+<style>
+  .media{grid-area:media;min-height:588px;padding:13px 17px 32px 17px}
+  h2{margin:0 0 16px -5px}
+  .ficha{display:grid;grid-template-columns:87px 1fr;gap:16px;align-items:center;min-height:107px;padding:6px 12px;border:1px solid var(--tinta)}
+  .ficha+.ficha{margin-top:17px}
+  .playlist{border-style:dotted;border-width:2px}
+  .portada{height:84px;border:1px solid var(--tinta);overflow:hidden;font-size:12px;line-height:15px}
+  .portada span{display:block;padding:9px 5px}
+  .portada img{display:block;width:100%;height:100%;object-fit:cover}
+  h3{line-height:1.05;margin-bottom:3px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  p{font-size:16px}.nota{letter-spacing:.02em}
+  a:hover{font-style:normal}a:hover h3{font-style:italic}
+</style>

@@ -1,0 +1,145 @@
+[
+  {
+    "fuente": "spotify",
+    "titulo": "I",
+    "detalle": "",
+    "nota": 0,
+    "enlace": "https://open.spotify.com/playlist/1uYwyRpUVj0cXZ0bSlvxHB",
+    "portada": "portadas/spotify-0.jpg"
+  },
+  {
+    "fuente": "letterboxd",
+    "fecha": "2026-12-20",
+    "titulo": "Resident Evil",
+    "detalle": "2026",
+    "nota": 4,
+    "enlace": "https://letterboxd.com/juliaisasti/film/resident-evil-2026/",
+    "portada": "portadas/letterboxd-0.jpg"
+  },
+  {
+    "fuente": "letterboxd",
+    "fecha": "2026-10-15",
+    "titulo": "La Bola Negra",
+    "detalle": "2026",
+    "nota": 4,
+    "enlace": "https://letterboxd.com/juliaisasti/film/la-bola-negra/",
+    "portada": "portadas/letterboxd-1.jpg"
+  },
+  {
+    "fuente": "letterboxd",
+    "fecha": "2026-08-25",
+    "titulo": "Obsession",
+    "detalle": "2025",
+    "nota": 4.5,
+    "enlace": "https://letterboxd.com/juliaisasti/film/obsession-2025/",
+    "portada": "portadas/letterboxd-2.jpg"
+  },
+  {
+    "fuente": "letterboxd",
+    "fecha": "2026-08-17",
+    "titulo": "Father Mother Sister Brother",
+    "detalle": "2025",
+    "nota": 3,
+    "enlace": "https://letterboxd.com/juliaisasti/film/father-mother-sister-brother/",
+    "portada": "portadas/letterboxd-3.jpg"
+  },
+  {
+    "fuente": "letterboxd",
+    "fecha": "2026-08-17",
+    "titulo": "The Drama",
+    "detalle": "2026",
+    "nota": 3,
+    "enlace": "https://letterboxd.com/juliaisasti/film/the-drama/",
+    "portada": "portadas/letterboxd-4.jpg"
+  },
+  {
+    "fuente": "letterboxd",
+    "fecha": "2026-08-17",
+    "titulo": "Longlegs",
+    "detalle": "2024",
+    "nota": 3.5,
+    "enlace": "https://letterboxd.com/juliaisasti/film/longlegs/",
+    "portada": "portadas/letterboxd-5.jpg"
+  },
+  {
+    "fuente": "letterboxd",
+    "fecha": "2026-07-23",
+    "titulo": "Hoppers",
+    "detalle": "2026",
+    "nota": 4,
+    "enlace": "https://letterboxd.com/juliaisasti/film/hoppers/",
+    "portada": "portadas/letterboxd-6.jpg"
+  },
+  {
+    "fuente": "letterboxd",
+    "fecha": "2026-07-23",
+    "titulo": "Roofman",
+    "detalle": "2025",
+    "nota": 2.5,
+    "enlace": "https://letterboxd.com/juliaisasti/film/roofman/",
+    "portada": "portadas/letterboxd-7.jpg"
+  },
+  {
+    "fuente": "goodreads",
+    "estado": "leyendo",
+    "titulo": "Las pequeñas virtudes",
+    "detalle": "Natalia Ginzburg",
+    "nota": 0,
+    "enlace": "https://www.goodreads.com/review/show/9219533468",
+    "portada": "portadas/goodreads-0.jpg"
+  },
+  {
+    "fuente": "goodreads",
+    "estado": "leyendo",
+    "titulo": "Fifty Sounds",
+    "detalle": "Polly Barton",
+    "nota": 0,
+    "enlace": "https://www.goodreads.com/review/show/9219529345",
+    "portada": "portadas/goodreads-1.jpg"
+  },
+  {
+    "fuente": "goodreads",
+    "estado": "leído",
+    "titulo": "Un mal nombre",
+    "detalle": "Elena Ferrante",
+    "nota": 4,
+    "enlace": "https://www.goodreads.com/review/show/9219345410",
+    "portada": "portadas/goodreads-2.jpg"
+  },
+  {
+    "fuente": "goodreads",
+    "estado": "leído",
+    "titulo": "Si el papel del mar es hacer olas",
+    "detalle": "Yeon-su Kim",
+    "nota": 2,
+    "enlace": "https://www.goodreads.com/review/show/9219336055",
+    "portada": "portadas/goodreads-3.jpg"
+  },
+  {
+    "fuente": "goodreads",
+    "estado": "leído",
+    "titulo": "Una cosa salvaje que conoce la muerte",
+    "detalle": "Lina María Parra Ochoa",
+    "nota": 3,
+    "enlace": "https://www.goodreads.com/review/show/9172193336",
+    "portada": "portadas/goodreads-4.jpg"
+  },
+  {
+    "fuente": "goodreads",
+    "estado": "leído",
+    "titulo": "Tomorrow Sex Will Be Good Again: Women and Desire in the Age of Consent",
+    "detalle": "Katherine Angel",
+    "nota": 3,
+    "enlace": "https://www.goodreads.com/review/show/8892369253",
+    "portada": "portadas/goodreads-5.jpg"
+  },
+  {
+    "fuente": "goodreads",
+    "estado": "leído",
+    "titulo": "La amiga estupenda",
+    "detalle": "Elena Ferrante",
+    "nota": 4,
+    "enlace": "https://www.goodreads.com/review/show/9165192987",
+    "portada": "portadas/goodreads-6.jpg"
+  }
+]
