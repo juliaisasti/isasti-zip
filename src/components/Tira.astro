@@ -1,0 +1,23 @@
+---
+// Las demás pelis y libros, que no caben en la columna de media
+import media from '../data/media.json';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const de = (f: string, desde: number) => media.filter(m => m.fuente === f && m.portada).slice(desde, desde + 6);
+const pelis = de('letterboxd', 2), libros = de('goodreads', 1);
+const lista = pelis.concat(libros).map((_, i) => (i % 2 ? libros : pelis)[i >> 1]).filter(Boolean);
+---
+<section class="tira">
+  <h2>visto y leído</h2>
+  <div class="fila">
+    {lista.map(m => <a href={m.enlace} title={m.titulo}><img src={base + m.portada} alt={m.titulo} loading="lazy" /></a>)}
+  </div>
+</section>
+<style>
+  .tira{grid-column:2/4;grid-row:6;padding:56px 17px 0 13px}
+  h2{margin-bottom:20px}
+  .fila{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  a{border:1px solid var(--tinta)}
+  img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+  @media(max-width:1100px){.tira{padding-top:24px}}
+  @media(max-width:700px){.fila{grid-template-columns:repeat(3,1fr);gap:10px}}
+</style>

@@ -2,8 +2,8 @@
 // Doble clic: el objeto vuelve a su sitio. Las posiciones se recuerdan en el navegador de quien visita.
 const caja = document.querySelector('#objetos');
 let objetos = [...caja.children], sitio = {}, agarrado = null, frenar = false;
-try { sitio = JSON.parse(localStorage.getItem('objetos')) ?? {}; } catch {}
-const guardar = () => { try { localStorage.setItem('objetos', JSON.stringify(sitio)); } catch {} };
+try { sitio = JSON.parse(localStorage.getItem('objetos2')) ?? {}; } catch {}
+const guardar = () => { try { localStorage.setItem('objetos2', JSON.stringify(sitio)); } catch {} };
 const poner = (o, x, y) => { o.style.setProperty('--dx', x + 'px'); o.style.setProperty('--dy', y + 'px'); };
 const mapas = new Map();
 for (const o of objetos) {
@@ -15,6 +15,7 @@ for (const o of objetos) {
   o.complete && o.naturalWidth ? mapa() : o.addEventListener('load', mapa);
 }
 function tocado(x, y) {
+  if (caja.closest('[inert]')) return; // solo en la pantalla de inicio
   return objetos.findLast(o => { const r = o.getBoundingClientRect(); let i = Math.floor((x - r.left) / r.width * 100), j = Math.floor((y - r.top) / r.height * 100);
     if (i < 0 || j < 0 || i > 99 || j > 99) return false; if ('volteado' in o.dataset) j = 99 - j;
     const m = mapas.get(o); return !m || [[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3]].some(([a, b]) => m[((Math.min(99, Math.max(0, j + b))) * 100 + Math.min(99, Math.max(0, i + a))) * 4 + 3] > 40); });

@@ -1,25 +1,27 @@
 ---
 // Posición y tamaño de cada objeto en el marco de 1440 de Figma. El último queda encima.
+// "suelto" es dónde está en ordenador si no va en el montón de arriba a la derecha.
 const objetos = [
   { n: 'cuadrado', x: 978, y: 0, a: 137, h: 137 },
   { n: 'pinguino', x: 1199, y: -37, a: 153, h: 153 },
-  { n: 'moss', x: 1120, y: 39, a: 148, h: 146 },
-  { n: 'cinta', x: 892, y: 4, a: 130, h: 130, volteado: true },
-  { n: 'miffy', x: 1276, y: -57, a: 169, h: 169 },
-  { n: 'cara', x: 978, y: -87, a: 293, h: 293 },
+  { n: 'moss', x: 1120, y: 39, a: 148, h: 146, suelto: [96, 880] },
+  { n: 'cinta', x: 892, y: 4, a: 130, h: 130, volteado: true, suelto: [905, 540] },
+  { n: 'miffy', x: 1276, y: -57, a: 169, h: 169, suelto: [1262, 1240] },
+  { n: 'cara', x: 978, y: -87, a: 293, h: 293, suelto: [625, -62] },
   { n: 'gato', x: 1186, y: 9, a: 209, h: 209 },
 ];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <div id="objetos" aria-hidden="true">
-  {objetos.map(o => <img src={`${base}objetos/${o.n}.png`} alt="" draggable="false" data-n={o.n} data-volteado={o.volteado ? '' : undefined}
-    style={`--x:${o.x - 911};--y:${o.y};--a:${o.a};--h:${o.h}`} />)}
+  {objetos.map(o => <img src={`${base}objetos/${o.n}.png`} alt="" draggable="false" data-n={o.n} data-volteado={o.volteado ? '' : undefined} class:list={{ suelto: o.suelto }}
+    style={`--x:${o.x - 911};--y:${o.y};--a:${o.a};--h:${o.h}${o.suelto ? `;--sx:${o.suelto[0]};--sy:${o.suelto[1]}` : ''}`} />)}
 </div>
 <script src="../scripts/collage.js"></script>
 <style>
   /* --k es la escala: 1 en ordenador, menos en pantallas pequeñas */
   #objetos{--k:1;position:absolute;top:0;right:calc(var(--hueco) + 513px*var(--k));width:0;height:0;z-index:5;pointer-events:none}
   img{position:absolute;max-width:none;left:calc(var(--x)*var(--k)*1px);top:calc(var(--y)*var(--k)*1px);width:calc(var(--a)*var(--k)*1px);height:calc(var(--h)*var(--k)*1px);object-fit:cover;translate:var(--dx,0) var(--dy,0)}
+  @media(min-width:1101px){.suelto{left:calc(var(--sx)*100vw/1440 - 100vw + var(--hueco) + 513px*var(--k));top:calc(var(--sy)*1px)}}
   img[data-volteado]{scale:1 -1}
   @media(max-width:1400px){#objetos{--k:.8}}
   @media(max-width:1100px){#objetos{--k:.7}}

@@ -1,0 +1,23 @@
+---
+// La rueda del carrete. El movimiento está en src/scripts/rueda.js y el ruido en src/scripts/ruido.js
+---
+<div class="rueda">
+  <button class="disco" type="button" aria-label="Pasar a la siguiente sección"><svg viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg></button>
+  <p class="fina"><span class="destino"></span><button class="ruido" type="button" aria-pressed="true">con ruido</button></p>
+</div>
+<script src="../scripts/rueda.js"></script>
+<style>
+  .rueda{--col:calc((100vw - 64px)*.247);position:fixed;z-index:10;top:min(725px,100vh - 100px);left:calc(16px + var(--col) - 38px - var(--ancho));--ancho:min(260px,var(--col) - 54px);width:var(--ancho);background:var(--fondo)}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .disco{display:block;width:100%;border:1px solid var(--tinta);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+  .disco:active{cursor:grabbing}
+  svg{display:block;width:100%;height:44px}
+  svg :global(line){stroke:var(--tinta)}
+  p{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:16px;white-space:nowrap}
+  .ruido:hover{text-decoration:underline}
+  @media(max-width:1340px){.rueda{--col:calc((100vw - 64px)*.216)}}
+  @media(max-width:1100px){
+    .rueda{top:auto;bottom:0;left:0;width:100%;padding:10px 16px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--tinta)}
+    .disco,p{max-width:340px;margin-inline:auto}
+  }
+</style>
