@@ -8,6 +8,11 @@
   color-scheme:light;
   --fondo:#eae0bd;
   --tinta:#000;
+  /* el resto de la paleta de Figma */
+  --granate:#7a2127;
+  --noche:#1e1824;
+  --celeste:#ccdde7;
+  --oliva:#83823f;
   --titulos:"Redaction 50",Georgia,serif;
   --texto:"Libre Franklin Variable","Libre Franklin",Arial,sans-serif;
   --hueco:16px;
